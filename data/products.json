@@ -1,0 +1,324 @@
+{
+  "whatsappNumber": "905555555555",
+  "menu": [
+    {
+      "name": "Kurabiyeler",
+      "children": [
+        {
+          "name": "Kurabiye Çeşitleri",
+          "products": [
+            "kurabiye-ay-cekirdekli-tuzlu",
+            "kurabiye-brownie",
+            "kurabiye-cilekli-soslu",
+            "kurabiye-corek-otlu-tuzlu",
+            "kurabiye-kakaolu",
+            "kurabiye-klasik",
+            "kurabiye-limonlu-beyaz-cikolatali",
+            "kurabiye-macadamia-findikli-cikolatali",
+            "kurabiye-susamli-tuzlu",
+            "kurabiye-sutlu-cikolatali"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tortilla",
+      "children": [
+        {
+          "name": "Soft Tortilla",
+          "products": [
+            "tortilla-soft-15cm-300gr",
+            "tortilla-soft-20cm-450gr",
+            "tortilla-soft-20cm-540gr",
+            "tortilla-soft-25cm-390gr",
+            "tortilla-soft-25cm-520gr",
+            "tortilla-soft-25cm-650gr",
+            "tortilla-soft-30cm-850gr",
+            "tortilla-soft-30cm-900gr",
+            "tortilla-soft-30cm-1080gr",
+            "tortilla-soft-33cm-1296gr"
+          ]
+        },
+        {
+          "name": "Tam Buğday Tortilla",
+          "products": [
+            "tortilla-tambugday-25cm-650gr",
+            "tortilla-tambugday-30cm-900gr",
+            "tortilla-tambugday-30cm-1080gr"
+          ]
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "kurabiye-ay-cekirdekli-tuzlu",
+      "name": "Ay Çekirdekli Tuzlu Kurabiye",
+      "description": "Çıtır dokulu, ay çekirdeği ile zenginleştirilmiş tuzlu kurabiye.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/aycekirdeklituzlu.jpg",
+      "gallery": ["assets/kurabiyeler/aycekirdeklituzlu.jpg"]
+    },
+    {
+      "id": "kurabiye-brownie",
+      "name": "Brownie Kurabiye",
+      "description": "Yoğun kakao aroması ve yumuşak iç dokusuyla klasik brownie lezzeti.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/brownie.jpg",
+      "gallery": ["assets/kurabiyeler/brownie.jpg"]
+    },
+    {
+      "id": "kurabiye-cilekli-soslu",
+      "name": "Çilekli Soslu Kurabiye",
+      "description": "Tatlı çilek sosu ile kaplı, ferah aromalı kurabiye.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/cileklisoslu.jpg",
+      "gallery": ["assets/kurabiyeler/cileklisoslu.jpg"]
+    },
+    {
+      "id": "kurabiye-corek-otlu-tuzlu",
+      "name": "Çörek Otlu Tuzlu Kurabiye",
+      "description": "Çörek otunun aromatik notalarıyla hazırlanan tuzlu kurabiye.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/corekotlutuzlu.jpg",
+      "gallery": ["assets/kurabiyeler/corekotlutuzlu.jpg"]
+    },
+    {
+      "id": "kurabiye-kakaolu",
+      "name": "Kakaolu Kurabiye",
+      "description": "Belirgin kakao tadı ve dengeli tatlılıkla her yaş grubuna uygun kurabiye.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/kakaolu.jpg",
+      "gallery": ["assets/kurabiyeler/kakaolu.jpg"]
+    },
+    {
+      "id": "kurabiye-klasik",
+      "name": "Klasik Kurabiye",
+      "description": "Sade ve zamansız tarifle üretilen, günlük tüketime uygun klasik kurabiye.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/klasik.jpg",
+      "gallery": ["assets/kurabiyeler/klasik.jpg"]
+    },
+    {
+      "id": "kurabiye-limonlu-beyaz-cikolatali",
+      "name": "Limonlu & Beyaz Çikolatalı Kurabiye",
+      "description": "Limonun ferahlığı ile beyaz çikolatanın yumuşak tadının buluştuğu özel kurabiye.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/limonluvebeyazcikolatali.jpg",
+      "gallery": ["assets/kurabiyeler/limonluvebeyazcikolatali.jpg"]
+    },
+    {
+      "id": "kurabiye-macadamia-findikli-cikolatali",
+      "name": "Macadamia Fındıklı Çikolatalı Kurabiye",
+      "description": "Macadamia fındığı ve çikolata parçacıklarıyla zenginleştirilmiş premium kurabiye.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/macadamiafindiklivecikolatali.jpg",
+      "gallery": ["assets/kurabiyeler/macadamiafindiklivecikolatali.jpg"]
+    },
+    {
+      "id": "kurabiye-susamli-tuzlu",
+      "name": "Susamlı Tuzlu Kurabiye",
+      "description": "Üzeri susamla kaplı, çıtır ve aromatik tuzlu kurabiye.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/susamlituzlu.jpg",
+      "gallery": ["assets/kurabiyeler/susamlituzlu.jpg"]
+    },
+    {
+      "id": "kurabiye-sutlu-cikolatali",
+      "name": "Sütlü Çikolatalı Kurabiye",
+      "description": "Sütlü çikolata ile hazırlanan, yumuşak dokulu tatlı kurabiye.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Kurabiyeler",
+      "subCategory": "Kurabiye Çeşitleri",
+      "image": "assets/kurabiyeler/sutlucikolatali.jpg",
+      "gallery": ["assets/kurabiyeler/sutlucikolatali.jpg"]
+    },
+    {
+      "id": "tortilla-soft-15cm-300gr",
+      "name": "Soft Tortilla 15 cm · 300 g · 10 adet",
+      "description": "Küçük porsiyon ve snack wrap'ler için yumuşak soft tortilla. Paket içeriği: 10 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 15,
+      "weightGr": 300,
+      "pieceCount": 10,
+      "image": "assets/tartollia/soft/soft-15cm-300gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-15cm-300gr.jpg"]
+    },
+    {
+      "id": "tortilla-soft-20cm-450gr",
+      "name": "Soft Tortilla 20 cm · 450 g · 10 adet",
+      "description": "Standart wrap ve dürüm sunumları için esnek yapılı soft tortilla. Paket içeriği: 10 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 20,
+      "weightGr": 450,
+      "pieceCount": 10,
+      "image": "assets/tartollia/soft/soft-20cm-450gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-20cm-450gr.jpg"]
+    },
+    {
+      "id": "tortilla-soft-20cm-540gr",
+      "name": "Soft Tortilla 20 cm · 540 g · 12 adet",
+      "description": "20 cm çapta, daha yüksek gramajlı soft tortilla seçeneği. Paket içeriği: 12 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 20,
+      "weightGr": 540,
+      "pieceCount": 12,
+      "image": "assets/tartollia/soft/soft-20cm-540gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-20cm-540gr.jpg"]
+    },
+    {
+      "id": "tortilla-soft-25cm-390gr",
+      "name": "Soft Tortilla 25 cm · 390 g · 6 adet",
+      "description": "Orta boy servis hatları için 25 cm çaplı yumuşak tortilla. Paket içeriği: 6 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 25,
+      "weightGr": 390,
+      "pieceCount": 6,
+      "image": "assets/tartollia/soft/soft-25cm-390gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-25cm-390gr.jpg"]
+    },
+    {
+      "id": "tortilla-soft-25cm-520gr",
+      "name": "Soft Tortilla 25 cm · 520 g · 10 adet",
+      "description": "25 cm çapta, dengeli gramajla sunulan soft tortilla. Paket içeriği: 10 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 25,
+      "weightGr": 520,
+      "pieceCount": 10,
+      "image": "assets/tartollia/soft/soft-25cm-520gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-25cm-520gr.jpg"]
+    },
+    {
+      "id": "tortilla-soft-25cm-650gr",
+      "name": "Soft Tortilla 25 cm · 650 g · 10 adet",
+      "description": "Yoğun kullanım için 25 cm çap ve 650 g paket soft tortilla. Paket içeriği: 10 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 25,
+      "weightGr": 650,
+      "pieceCount": 10,
+      "image": "assets/tartollia/soft/soft-25cm-650gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-25cm-650gr.jpg"]
+    },
+    {
+      "id": "tortilla-soft-30cm-850gr",
+      "name": "Soft Tortilla 30 cm · 850 g · 10 adet",
+      "description": "Geniş tabak ve büyük porsiyonlar için 30 cm soft tortilla. Paket içeriği: 10 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 30,
+      "weightGr": 850,
+      "pieceCount": 10,
+      "image": "assets/tartollia/soft/soft-30cm-850gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-30cm-850gr.jpg"]
+    },
+    {
+      "id": "tortilla-soft-30cm-900gr",
+      "name": "Soft Tortilla 30 cm · 900 g · 10 adet",
+      "description": "Restoran ve toplu servis için 30 cm çaplı soft tortilla. Paket içeriği: 10 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 30,
+      "weightGr": 900,
+      "pieceCount": 10,
+      "image": "assets/tartollia/soft/soft-30cm-900gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-30cm-900gr.jpg"]
+    },
+    {
+      "id": "tortilla-soft-30cm-1080gr",
+      "name": "Soft Tortilla 30 cm · 1.080 g · 12 adet",
+      "description": "Yüksek hacimli mutfaklar için 30 cm ve 1.080 g soft tortilla. Paket içeriği: 12 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 30,
+      "weightGr": 1080,
+      "pieceCount": 12,
+      "image": "assets/tartollia/soft/soft-30cm-1080gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-30cm-1080gr.jpg"]
+    },
+    {
+      "id": "tortilla-soft-33cm-1296gr",
+      "name": "Soft Tortilla 33 cm · 1.296 g · 12 adet",
+      "description": "Ekstra geniş çap ve yüksek gramajla family boy soft tortilla. Paket içeriği: 12 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Soft Tortilla",
+      "sizeCm": 33,
+      "weightGr": 1296,
+      "pieceCount": 12,
+      "image": "assets/tartollia/soft/soft-33cm-1296gr.jpg",
+      "gallery": ["assets/tartollia/soft/soft-33cm-1296gr.jpg"]
+    },
+    {
+      "id": "tortilla-tambugday-25cm-650gr",
+      "name": "Tam Buğday Tortilla 25 cm · 650 g · 10 adet",
+      "description": "Tam buğday unu ile üretilen, 25 cm çaplı sağlıklı tortilla seçeneği. Paket içeriği: 10 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Tam Buğday Tortilla",
+      "sizeCm": 25,
+      "weightGr": 650,
+      "pieceCount": 10,
+      "image": "assets/tartollia/tambugday/tambugday-25cm-650gr.jpg",
+      "gallery": ["assets/tartollia/tambugday/tambugday-25cm-650gr.jpg"]
+    },
+    {
+      "id": "tortilla-tambugday-30cm-900gr",
+      "name": "Tam Buğday Tortilla 30 cm · 900 g · 10 adet",
+      "description": "Tam buğday unundan, 30 cm çapta üretilen esnek tortilla. Paket içeriği: 10 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Tam Buğday Tortilla",
+      "sizeCm": 30,
+      "weightGr": 900,
+      "pieceCount": 10,
+      "image": "assets/tartollia/tambugday/tambugday-30cm-900gr.jpg",
+      "gallery": ["assets/tartollia/tambugday/tambugday-30cm-900gr.jpg"]
+    },
+    {
+      "id": "tortilla-tambugday-30cm-1080gr",
+      "name": "Tam Buğday Tortilla 30 cm · 1.080 g · 12 adet",
+      "description": "Tam buğday unu ile hazırlanan, 30 cm çap ve 1.080 g paket tortilla. Paket içeriği: 12 adet.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Tortilla",
+      "subCategory": "Tam Buğday Tortilla",
+      "sizeCm": 30,
+      "weightGr": 1080,
+      "pieceCount": 12,
+      "image": "assets/tartollia/tambugday/tambugday-230cm-1080gr.jpg",
+      "gallery": ["assets/tartollia/tambugday/tambugday-230cm-1080gr.jpg"]
+    }
+  ]
+}
