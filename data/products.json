@@ -48,6 +48,20 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Peynirler",
+      "children": [
+        {
+          "name": "Peynir & Tereyağ",
+          "products": [
+            "peynir-cecil",
+            "peynir-kasar",
+            "peynir-orgu",
+            "peynir-tereyag"
+          ]
+        }
+      ]
     }
   ],
   "products": [
@@ -319,6 +333,46 @@
       "pieceCount": 12,
       "image": "assets/tartollia/tambugday/tambugday-230cm-1080gr.jpg",
       "gallery": ["assets/tartollia/tambugday/tambugday-230cm-1080gr.jpg"]
+    },
+    {
+      "id": "peynir-cecil",
+      "name": "Çeçil Peyniri",
+      "description": "Lifli yapısı ve belirgin aromasıyla kahvaltı ve meze sunumlarına uygun çeçil peyniri.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Peynirler",
+      "subCategory": "Peynir & Tereyağ",
+      "image": "assets/peynirler/cecil-peyniri.png",
+      "gallery": ["assets/peynirler/cecil-peyniri.png"]
+    },
+    {
+      "id": "peynir-kasar",
+      "name": "Kaşar Peyniri",
+      "description": "Erime özelliği yüksek, tost ve sıcak sandviç uygulamaları için ideal kaşar peyniri.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Peynirler",
+      "subCategory": "Peynir & Tereyağ",
+      "image": "assets/peynirler/kasar-peyniri.png",
+      "gallery": ["assets/peynirler/kasar-peyniri.png"]
+    },
+    {
+      "id": "peynir-orgu",
+      "name": "Örgü Peyniri",
+      "description": "Örgü formunda sunulan, taze tüketime uygun yumuşak dokulu peynir.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Peynirler",
+      "subCategory": "Peynir & Tereyağ",
+      "image": "assets/peynirler/orgu-peyniri.png",
+      "gallery": ["assets/peynirler/orgu-peyniri.png"]
+    },
+    {
+      "id": "peynir-tereyag",
+      "name": "Tereyağı",
+      "description": "Kahvaltı, pastane ve mutfak uygulamaları için düzenli tedarik edilen tereyağı.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Peynirler",
+      "subCategory": "Peynir & Tereyağ",
+      "image": "assets/peynirler/tereyag.png",
+      "gallery": ["assets/peynirler/tereyag.png"]
     }
   ]
 }
