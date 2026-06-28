@@ -47,6 +47,392 @@ function escapeHtmlAttr(value) {
     .replace(/</g, "&lt;");
 }
 
+const MULTI_GALLERY_PRODUCT_IDS = new Set([
+  "peynir-dil",
+  "peynir-cecil",
+  "peynir-orgu",
+  "peynir-kasar",
+  "peynir-tereyag",
+]);
+
+const CATALOG_PRIORITY_IDS = [
+  "peynir-dil",
+  "peynir-cecil",
+  "peynir-orgu",
+  "peynir-kasar",
+  "peynir-tereyag",
+];
+
+function getProductGallery(product) {
+  const images = [];
+  const seen = new Set();
+
+  const add = (src) => {
+    if (!src || seen.has(src)) return;
+    seen.add(src);
+    images.push(src);
+  };
+
+  if (product.gallery?.length) {
+    product.gallery.forEach(add);
+  } else if (product.image) {
+    add(product.image);
+  }
+
+  if (
+    MULTI_GALLERY_PRODUCT_IDS.has(product.id) &&
+    images.length === 1
+  ) {
+    const primary = images[0];
+    const match = primary?.match(/^(.+)(\.[a-zA-Z0-9]+)$/);
+    if (match) {
+      const [, base, ext] = match;
+      add(`${base}-2${ext}`);
+      add(`${base}-3${ext}`);
+    }
+  }
+
+  return images.slice(0, 3);
+}
+
+function productImageTag(src, alt, fallback, loading = "lazy") {
+  return `<img src="${escapeHtmlAttr(src)}" alt="${escapeHtmlAttr(alt)}" loading="${loading}" decoding="async" data-fallback="${escapeHtmlAttr(fallback)}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback;}" />`;
+}
+
+function formatWeightGrams(gr) {
+  if (!gr) return "";
+  return `${gr.toLocaleString("tr-TR")} g`;
+}
+
+function buildProductSpecs(product) {
+  const specs = [];
+  if (product.sizeCm) specs.push({ label: "Çap", value: `${product.sizeCm} cm` });
+  if (product.weightGr) {
+    specs.push({ label: "Gramaj", value: formatWeightGrams(product.weightGr) });
+  }
+  if (product.pieceCount) {
+    specs.push({ label: "Paket", value: `${product.pieceCount} adet` });
+  }
+  return specs;
+}
+
+function buildNutritionFactsHtml(product) {
+  const facts = product.nutritionFacts;
+  if (!facts?.items?.length) return "";
+
+  const per = facts.per || "100 g";
+
+  return buildDetailAccordionBlock({
+    title: "Besin Değerleri",
+    bodyHtml: `
+        <p class="product-nutrition-note">${escapeHtmlText(`${per} için`)}</p>
+        <div class="product-nutrition-table-wrap">
+          <table class="product-nutrition-table">
+            <thead>
+              <tr>
+                <th scope="col">Besin Öğesi</th>
+                <th scope="col">Değer</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${facts.items
+                .map(
+                  (row) => `
+              <tr>
+                <th scope="row">${escapeHtmlText(row.label)}</th>
+                <td>${escapeHtmlText(row.value)}</td>
+              </tr>`,
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>`,
+  });
+}
+
+function buildDetailAccordionBlock({ title, bodyHtml, extraClass = "" }) {
+  return `
+      <details class="product-detail-block product-detail-accordion ${extraClass}" data-detail-accordion>
+        <summary class="product-detail-accordion-trigger">
+          <span class="product-detail-accordion-title">${escapeHtmlText(title)}</span>
+          <span class="product-detail-accordion-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="product-detail-accordion-panel">
+          ${bodyHtml}
+        </div>
+      </details>`;
+}
+
+function initProductDetailAccordions(root) {
+  const items = [...root.querySelectorAll("[data-detail-accordion]")];
+  if (!items.length) return;
+
+  const mq = window.matchMedia("(max-width: 900px)");
+
+  const sync = () => {
+    if (mq.matches) {
+      items.forEach((item, index) => {
+        if (!item.hasAttribute("data-user-toggled")) {
+          item.open = index === 0;
+        }
+      });
+    } else {
+      items.forEach((item) => {
+        item.open = true;
+        item.removeAttribute("data-user-toggled");
+      });
+    }
+  };
+
+  items.forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (mq.matches) item.setAttribute("data-user-toggled", "true");
+    });
+  });
+
+  mq.addEventListener("change", sync);
+  sync();
+}
+
+const PRODUCT_DETAIL_COPY = {
+  Kurabiyeler: {
+    longDescription:
+      "Kafe, pastane ve perakende rafları için hazırlanan kurabiye çeşitlerimiz; taze üretim anlayışı ve düzenli sevkiyat planıyla işletmenizin günlük operasyonuna uyum sağlar. Tatlı ve tuzlu seçeneklerle menünüze esneklik kazandırır, vitrin sunumlarında güçlü bir görünüm sunar.",
+    highlights: [
+      "Günlük taze üretim standardı",
+      "Koli bazlı toptan tedarik",
+      "Tatlı ve tuzlu geniş çeşit yelpazesi",
+      "Planlı sevkiyat ve sürdürülebilir stok",
+    ],
+    usage: [
+      "Kafe ve restoran kahvaltı menüleri",
+      "Pastane vitrin ve paket satış",
+      "Otel ve catering ikramları",
+      "Market ve bayi rafları",
+    ],
+  },
+  Tortilla: {
+    longDescription:
+      "Wrap, dürüm ve sıcak servis hatları için geliştirilen tortilla ürünlerimiz; esnek yapısı ve tutarlı kalitesiyle profesyonel mutfaklarda güvenle kullanılır. Farklı çap ve gramaj seçenekleriyle menünüze ve porsiyon planınıza uygun çözüm sunar.",
+    highlights: [
+      "Yumuşak ve esnek sarım performansı",
+      "Çap ve gramaja göre net ürün seçimi",
+      "Restoran ve toplu tüketim uyumu",
+      "Düzenli üretim ve sevkiyat desteği",
+    ],
+    usage: [
+      "Wrap ve dürüm restoranları",
+      "Fast-casual ve kiosk menüleri",
+      "Otel açık büfe ve snack hatları",
+      "Catering ve etkinlik servisleri",
+    ],
+  },
+  Peynirler: {
+    longDescription:
+      "Kahvaltı, sıcak sandviç ve mutfak hazırlık hatları için sunulan peynir ürünlerimiz; dengeli aroma, erime performansı ve düzenli tedarik avantajıyla işletmenizin ürün standardını korur.",
+    highlights: [
+      "Profesyonel mutfak kullanımına uygun",
+      "Sabit kalite ve düzenli tedarik",
+      "Kahvaltıdan sıcak uygulamaya geniş kullanım",
+      "Koli bazlı esnek sipariş planı",
+    ],
+    usage: [
+      "Kahvaltı büfeleri ve otel servisleri",
+      "Tost, sandviç ve sıcak atıştırmalık",
+      "Pastane ve fırın uygulamaları",
+      "Perakende ve toplu tüketim kanalları",
+    ],
+  },
+  Tereyağlar: {
+    longDescription:
+      "Kahvaltı, pastane ve mutfak uygulamaları için düzenli tedarik edilen tereyağımız; tutarlı kalite ve koli bazlı esnek sipariş planıyla işletmenizin günlük ihtiyacını karşılar.",
+    highlights: [
+      "Profesyonel mutfak kullanımına uygun",
+      "Sabit kalite ve düzenli tedarik",
+      "Kahvaltı ve pişirme uygulamalarına uygun",
+      "Koli bazlı esnek sipariş planı",
+    ],
+    usage: [
+      "Kahvaltı büfeleri ve otel servisleri",
+      "Pastane ve fırın uygulamaları",
+      "Sıcak yemek ve sos hazırlıkları",
+      "Perakende ve toplu tüketim kanalları",
+    ],
+  },
+};
+
+function getProductDetailCopy(product) {
+  const base = PRODUCT_DETAIL_COPY[product.category] || {
+    longDescription:
+      "Alfa Süt ürün portföyünde yer alan bu ürün; işletmenizin günlük operasyonunda güvenilir kalite ve planlı tedarik anlayışıyla sunulur.",
+    highlights: [
+      "Toptan tedarik modeli",
+      "Planlı sevkiyat",
+      "İşletme odaklı ürün seçimi",
+    ],
+    usage: ["Restoran ve kafe", "Otel ve catering", "Perakende satış"],
+  };
+
+  return {
+    longDescription: product.longDescription || base.longDescription,
+    highlights: product.highlights || base.highlights,
+    usage: product.usage || base.usage,
+  };
+}
+
+function buildProductCardGalleryHtml(product, options = {}) {
+  const mediaClass = options.mediaClass || "product-card-media";
+  const images = getProductGallery(product);
+  const primary = images[0] || product.image;
+  const multi = images.length > 1;
+
+  if (!multi) {
+    return `
+    <div class="${mediaClass}">
+      ${productImageTag(primary, product.name, primary)}
+    </div>`;
+  }
+
+  const slidesHtml = images
+    .map(
+      (img, i) => `
+      <div class="product-card-gallery-slide" data-gallery-slide="${i}">
+        ${productImageTag(img, `${product.name} — görsel ${i + 1}`, primary)}
+      </div>`,
+    )
+    .join("");
+
+  const dotsHtml = images
+    .map(
+      (_, i) => `
+      <button type="button" class="product-card-gallery-dot${i === 0 ? " is-active" : ""}" data-gallery-dot="${i}" aria-label="Görsel ${i + 1}"></button>`,
+    )
+    .join("");
+
+  return `
+    <div class="${mediaClass}" data-card-gallery>
+      <button type="button" class="product-card-gallery-nav product-card-gallery-nav--prev" aria-label="Önceki görsel">‹</button>
+      <button type="button" class="product-card-gallery-nav product-card-gallery-nav--next" aria-label="Sonraki görsel">›</button>
+      <span class="product-card-gallery-badge" data-gallery-counter>1 / ${images.length}</span>
+      <div class="product-card-gallery-viewport" tabindex="0" role="region" aria-label="${escapeHtmlAttr(`${product.name} görselleri`)}">
+        <div class="product-card-gallery-track">${slidesHtml}</div>
+      </div>
+      <div class="product-card-gallery-dots" role="tablist">${dotsHtml}</div>
+    </div>`;
+}
+
+function initCardGalleries(root = document) {
+  root.querySelectorAll("[data-card-gallery]").forEach(initCardGallery);
+}
+
+function initCardGallery(root) {
+  const viewport = root.querySelector(".product-card-gallery-viewport");
+  const track = root.querySelector(".product-card-gallery-track");
+  const dots = root.querySelectorAll("[data-gallery-dot]");
+  const counter = root.querySelector("[data-gallery-counter]");
+  const prev = root.querySelector(".product-card-gallery-nav--prev");
+  const next = root.querySelector(".product-card-gallery-nav--next");
+  if (!viewport || !track) return;
+
+  const slides = Array.from(track.children);
+  const slideCount = slides.length;
+  if (slideCount <= 1) return;
+
+  let index = 0;
+  let scrollTimer;
+
+  const slideWidth = () => viewport.clientWidth || 1;
+
+  function syncSlideWidths() {
+    const w = slideWidth();
+    slides.forEach((el) => {
+      el.style.flex = `0 0 ${w}px`;
+      el.style.minWidth = `${w}px`;
+      el.style.maxWidth = `${w}px`;
+    });
+  }
+
+  function syncUi() {
+    dots.forEach((btn, i) => {
+      btn.classList.toggle("is-active", i === index);
+    });
+    if (counter) {
+      counter.textContent = `${index + 1} / ${slideCount}`;
+    }
+    if (prev) prev.disabled = index <= 0;
+    if (next) next.disabled = index >= slideCount - 1;
+  }
+
+  function syncFromScroll() {
+    const w = slideWidth();
+    const i = Math.round(viewport.scrollLeft / w);
+    const clamped = Math.max(0, Math.min(slideCount - 1, i));
+    if (clamped !== index) {
+      index = clamped;
+      syncUi();
+    }
+  }
+
+  function goTo(i, behavior = "smooth") {
+    index = Math.max(0, Math.min(slideCount - 1, i));
+    viewport.scrollTo({
+      left: index * slideWidth(),
+      behavior,
+    });
+    syncUi();
+  }
+
+  viewport.addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(syncFromScroll, 60);
+    },
+    { passive: true },
+  );
+
+  viewport.addEventListener("scrollend", syncFromScroll, { passive: true });
+
+  dots.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      goTo(Number(btn.dataset.galleryDot));
+    });
+  });
+
+  prev?.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    goTo(index - 1);
+  });
+
+  next?.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    goTo(index + 1);
+  });
+
+  window.addEventListener(
+    "resize",
+    () => {
+      syncSlideWidths();
+      viewport.scrollTo({
+        left: index * slideWidth(),
+        behavior: "auto",
+      });
+    },
+    { passive: true },
+  );
+
+  syncSlideWidths();
+  requestAnimationFrame(() => {
+    syncSlideWidths();
+    viewport.scrollLeft = index * slideWidth();
+  });
+  syncUi();
+}
+
 function prefersReducedMotion() {
   try {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -309,11 +695,23 @@ function renderHomeFeaturedTabs(data) {
   let activeCategory = categories[0] || "";
 
   function getVisibleProducts() {
-    const orderMap = buildCatalogOrderMap(data.menu);
-    const pool = data.products
-      .filter((product) => product.category === activeCategory)
-      .sort((a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0));
-    return pool.slice(0, 3);
+    const menuCategory = data.menu.find((item) => item.name === activeCategory);
+    const productIds =
+      menuCategory?.children?.flatMap((child) => child.products || []) || [];
+
+    if (!productIds.length) {
+      return data.products
+        .filter((product) => product.category === activeCategory)
+        .slice(0, 3);
+    }
+
+    const orderMap = new Map(productIds.map((id, index) => [id, index]));
+    return data.products
+      .filter((product) => orderMap.has(product.id))
+      .sort(
+        (a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0),
+      )
+      .slice(0, 3);
   }
 
   function renderTabs() {
@@ -393,9 +791,7 @@ function renderHomeFeaturedTabs(data) {
       .map(
         (product, index) => `
           <article class="featured-product-card" style="--stagger: ${index * 70}ms;">
-            <div class="featured-product-image-wrap">
-              <img src="${escapeHtmlAttr(product.image)}" alt="${escapeHtmlAttr(product.name)}" loading="lazy" decoding="async" width="900" height="675" />
-            </div>
+            ${buildProductCardGalleryHtml(product, { mediaClass: "featured-product-image-wrap product-card-media" })}
             <div class="featured-product-content">
               <h3>${escapeHtmlText(product.name)}</h3>
               <p class="featured-product-desc">${escapeHtmlText(product.description)}</p>
@@ -410,22 +806,30 @@ function renderHomeFeaturedTabs(data) {
         `,
       )
       .join("");
+
+    initCardGalleries(gridRoot);
   }
 
+  let isFirstFeaturedRender = true;
+
   function render() {
-    gridRoot.classList.add("is-switching");
+    if (!isFirstFeaturedRender) {
+      gridRoot.classList.add("is-switching");
+    }
     renderTabs();
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         scrollActiveTabIntoView();
       });
     });
+    const delay = isFirstFeaturedRender ? 0 : 130;
     setTimeout(() => {
       renderGrid();
       requestAnimationFrame(() => {
         gridRoot.classList.remove("is-switching");
+        isFirstFeaturedRender = false;
       });
-    }, 130);
+    }, delay);
   }
 
   render();
@@ -448,7 +852,22 @@ function buildCatalogOrderMap(menu) {
 
 function sortProductsForCatalog(products, menu) {
   const orderMap = buildCatalogOrderMap(menu);
+  const priorityIndex = new Map(
+    CATALOG_PRIORITY_IDS.map((id, index) => [id, index]),
+  );
+
   return [...products].sort((a, b) => {
+    const priorityA = priorityIndex.get(a.id);
+    const priorityB = priorityIndex.get(b.id);
+    const hasPriorityA = priorityA !== undefined;
+    const hasPriorityB = priorityB !== undefined;
+
+    if (hasPriorityA && hasPriorityB && priorityA !== priorityB) {
+      return priorityA - priorityB;
+    }
+    if (hasPriorityA && !hasPriorityB) return -1;
+    if (!hasPriorityA && hasPriorityB) return 1;
+
     const orderA = orderMap.get(a.id);
     const orderB = orderMap.get(b.id);
     if (orderA !== undefined && orderB !== undefined && orderA !== orderB) {
@@ -563,9 +982,9 @@ function renderProductsPage(data) {
     catalogSection.dataset.catalogPagination = "1";
     catalogSection.addEventListener("click", (e) => {
       const btn = e.target.closest(".products-page-btn");
-      if (!btn || !catalogSection.contains(btn)) return;
+      if (!btn || btn.disabled || !catalogSection.contains(btn)) return;
       const next = parseInt(btn.dataset.page, 10);
-      if (!next || next === catalogPage) return;
+      if (!Number.isFinite(next) || next < 1 || next === catalogPage) return;
       catalogPage = next;
       render();
       const y =
@@ -717,15 +1136,12 @@ function renderProductsPage(data) {
       .map(
         (p) => `
         <article class="product-card">
-          <div class="product-card-media">
-            <img src="${escapeHtmlAttr(p.image)}" alt="${escapeHtmlAttr(p.name)}" loading="lazy" decoding="async" />
-          </div>
+          ${buildProductCardGalleryHtml(p)}
           <div class="product-card-content">
-            <p class="muted">${escapeHtmlText(p.category)}</p>
+            <span class="product-card-tag">${escapeHtmlText(p.subCategory)}</span>
             <h3>${escapeHtmlText(p.name)}</h3>
-            <p class="muted">${escapeHtmlText(p.subCategory)}</p>
-            <p>${escapeHtmlText(p.description)}</p>
-            <a class="btn" href="product.html?id=${encodeURIComponent(p.id)}">Ürünü İncele</a>
+            <p class="product-card-teaser">${escapeHtmlText(p.description)}</p>
+            <a class="btn btn--compact" href="product.html?id=${encodeURIComponent(p.id)}">Ürünü İncele</a>
           </div>
         </article>
       `,
@@ -738,6 +1154,7 @@ function renderProductsPage(data) {
       .join("");
 
     grid.innerHTML = cardHtml + placeholderHtml;
+    initCardGalleries(grid);
 
     if (paginationNav) {
       if (totalPages <= 1) {
@@ -745,11 +1162,17 @@ function renderProductsPage(data) {
         paginationNav.hidden = true;
       } else {
         paginationNav.hidden = false;
-        paginationNav.innerHTML = Array.from({ length: totalPages }, (_, i) => {
+        const prevDisabled = catalogPage <= 1 ? " disabled" : "";
+        const nextDisabled = catalogPage >= totalPages ? " disabled" : "";
+        const pagesHtml = Array.from({ length: totalPages }, (_, i) => {
           const p = i + 1;
           const active = p === catalogPage ? " is-active" : "";
           return `<button type="button" class="products-page-btn${active}" data-page="${p}" aria-label="Sayfa ${p}"${p === catalogPage ? ' aria-current="page"' : ""}>${p}</button>`;
         }).join("");
+        paginationNav.innerHTML = `
+          <button type="button" class="products-page-btn products-page-btn--arrow" data-page="${catalogPage - 1}" aria-label="Önceki sayfa"${prevDisabled}>‹</button>
+          ${pagesHtml}
+          <button type="button" class="products-page-btn products-page-btn--arrow" data-page="${catalogPage + 1}" aria-label="Sonraki sayfa"${nextDisabled}>›</button>`;
       }
     }
   }
@@ -772,6 +1195,7 @@ function initProductGallery(root) {
   const prev = root.querySelector(".product-gallery-btn--prev");
   const next = root.querySelector(".product-gallery-btn--next");
   const thumbs = root.querySelectorAll("[data-gallery-thumb]");
+  const counter = root.querySelector("[data-gallery-counter]");
   if (!viewport || !track) return;
 
   const slideCount = track.children.length;
@@ -809,6 +1233,9 @@ function initProductGallery(root) {
     track.querySelectorAll("[data-gallery-slide]").forEach((el, i) => {
       el.setAttribute("aria-hidden", String(i !== index));
     });
+    if (counter) {
+      counter.textContent = `${index + 1} / ${slideCount}`;
+    }
     updateArrows();
   }
 
@@ -890,14 +1317,18 @@ function renderProductDetailPage(data) {
   }
 
   const wpMessage = encodeURIComponent(
-    `${product.name} için bilgi almak istiyorum.`,
+    `${product.name} için bilgi ve fiyat teklifi almak istiyorum.`,
   );
   const wpLink = `https://wa.me/${data.whatsappNumber}?text=${wpMessage}`;
-
-  const galleryImages = product.gallery?.length
-    ? product.gallery
-    : [product.image];
+  const galleryImages = getProductGallery(product);
   const multi = galleryImages.length > 1;
+  const detailCopy = getProductDetailCopy(product);
+  const specs = buildProductSpecs(product);
+  const nutritionHtml = buildNutritionFactsHtml(product);
+
+  const related = data.products
+    .filter((p) => p.subCategory === product.subCategory && p.id !== product.id)
+    .slice(0, 3);
 
   const arrowSvg = (direction) =>
     direction === "prev"
@@ -908,7 +1339,7 @@ function renderProductDetailPage(data) {
     .map(
       (img, i) => `
       <div class="product-gallery-slide" data-gallery-slide="${i}" aria-hidden="${i === 0 ? "false" : "true"}">
-        <img src="${escapeHtmlAttr(img)}" alt="${escapeHtmlAttr(product.name)}${multi ? ` — görsel ${i + 1}` : ""}" loading="${i === 0 ? "eager" : "lazy"}" />
+        ${productImageTag(img, `${product.name}${multi ? ` — görsel ${i + 1}` : ""}`, galleryImages[0], i === 0 ? "eager" : "lazy")}
       </div>`,
     )
     .join("");
@@ -918,7 +1349,7 @@ function renderProductDetailPage(data) {
         .map(
           (img, i) => `
       <button type="button" class="product-gallery-thumb${i === 0 ? " is-active" : ""}" data-gallery-thumb="${i}" aria-label="Görsel ${i + 1}" aria-pressed="${i === 0}">
-        <img src="${escapeHtmlAttr(img)}" alt="" loading="lazy" />
+        ${productImageTag(img, "", galleryImages[0])}
       </button>`,
         )
         .join("")
@@ -930,35 +1361,117 @@ function renderProductDetailPage(data) {
       <button type="button" class="product-gallery-btn product-gallery-btn--next" aria-label="Sonraki görsel">${arrowSvg("next")}</button>`
     : "";
 
+  const specsHtml = specs.length
+    ? `
+      <dl class="product-specs">
+        ${specs
+          .map(
+            (spec) => `
+          <div class="product-spec-item">
+            <dt>${escapeHtmlText(spec.label)}</dt>
+            <dd>${escapeHtmlText(spec.value)}</dd>
+          </div>`,
+          )
+          .join("")}
+      </dl>`
+    : "";
+
+  const highlightsHtml = detailCopy.highlights
+    .map((item) => `<li>${escapeHtmlText(item)}</li>`)
+    .join("");
+
+  const usageHtml = detailCopy.usage
+    .map((item) => `<li>${escapeHtmlText(item)}</li>`)
+    .join("");
+
+  const relatedHtml = related.length
+    ? `
+    <section class="product-related" aria-labelledby="relatedProductsTitle">
+      <div class="product-related-head">
+        <h2 id="relatedProductsTitle">Benzer Ürünler</h2>
+        <p class="muted">Aynı alt kategorideki diğer seçeneklere göz atın.</p>
+      </div>
+      <div class="product-related-grid">
+        ${related
+          .map(
+            (item) => `
+          <a class="product-related-card" href="product.html?id=${encodeURIComponent(item.id)}">
+            <div class="product-related-card-media">
+              <img src="${escapeHtmlAttr(item.image)}" alt="${escapeHtmlAttr(item.name)}" loading="lazy" decoding="async" />
+            </div>
+            <div class="product-related-card-body">
+              <span class="muted">${escapeHtmlText(item.subCategory)}</span>
+              <h3>${escapeHtmlText(item.name)}</h3>
+            </div>
+          </a>`,
+          )
+          .join("")}
+      </div>
+    </section>`
+    : "";
+
   detail.innerHTML = `
-    <div class="product-gallery" data-product-gallery>
-      <div class="product-gallery-frame">
-        ${arrowsHtml}
-        <div class="product-gallery-viewport" tabindex="0" role="region" aria-roledescription="galeri" aria-label="${escapeHtmlAttr(`${product.name} görselleri`)}">
-          <div class="product-gallery-track">
-            ${slidesHtml}
+    <div class="product-detail-hero">
+      <div class="product-detail-gallery-col">
+        <div class="product-gallery product-gallery--detail" data-product-gallery>
+          <div class="product-gallery-frame">
+            ${arrowsHtml}
+            ${multi ? `<span class="product-gallery-counter" data-gallery-counter>1 / ${galleryImages.length}</span>` : ""}
+            <div class="product-gallery-viewport" tabindex="0" role="region" aria-roledescription="galeri" aria-label="${escapeHtmlAttr(`${product.name} görselleri`)}">
+              <div class="product-gallery-track">${slidesHtml}</div>
+            </div>
           </div>
+          ${multi ? `<div class="product-gallery-thumbs" role="tablist">${thumbsHtml}</div>` : ""}
         </div>
       </div>
-      ${multi ? `<div class="product-gallery-thumbs" role="tablist">${thumbsHtml}</div>` : ""}
+
+      <aside class="product-detail-buybox">
+        <div class="product-info-badges">
+          <span class="product-badge">${escapeHtmlText(product.category)}</span>
+          <span class="product-badge product-badge--soft">${escapeHtmlText(product.subCategory)}</span>
+        </div>
+        <h1 class="product-detail-title">${escapeHtmlText(product.name)}</h1>
+        <p class="product-lead">${escapeHtmlText(product.description)}</p>
+        ${specsHtml}
+        <ul class="product-highlights" aria-label="Ürün avantajları">${highlightsHtml}</ul>
+        <div class="product-price-card">
+          <span class="product-price-label">Fiyatlandırma</span>
+          <p class="price">${escapeHtmlText(product.price)}</p>
+        </div>
+        <div class="product-actions">
+          <a href="${escapeHtmlAttr(wpLink)}" target="_blank" rel="noopener noreferrer" class="btn">Teklif ve Bilgi Alın</a>
+          <a href="products.html?subCategory=${encodeURIComponent(product.subCategory)}" class="btn btn--ghost">Kategoriye Dön</a>
+        </div>
+      </aside>
     </div>
-    <div class="product-info">
-      <h1>${escapeHtmlText(product.name)}</h1>
-      <p class="muted">${escapeHtmlText(product.category)} / ${escapeHtmlText(product.subCategory)}</p>
-      <p>${escapeHtmlText(product.description)}</p>
-      <p class="price">${escapeHtmlText(product.price)}</p>
-      <div class="product-actions">
-        <a href="${escapeHtmlAttr(wpLink)}" target="_blank" rel="noopener noreferrer" class="btn">Hemen İletişime Geçin</a>
-      </div>
+
+    <div class="product-detail-content product-detail-accordions">
+      ${buildDetailAccordionBlock({
+        title: "Ürün Hakkında",
+        bodyHtml: `<p>${escapeHtmlText(detailCopy.longDescription)}</p>`,
+      })}
+      ${nutritionHtml}
+      ${buildDetailAccordionBlock({
+        title: "Kullanım",
+        bodyHtml: `<ul class="product-usage-list">${usageHtml}</ul>`,
+      })}
+      ${buildDetailAccordionBlock({
+        title: "Tedarik",
+        extraClass: "product-detail-trust",
+        bodyHtml:
+          "<p>Ürün planlamasından sevkiyata kadar tek kanal üzerinden ilerleyen süreçlerimizle işletmenizin günlük ritmini destekliyoruz. Sipariş hacminize uygun koli planı ve düzenli iletişimle yanınızdayız.</p>",
+      })}
     </div>
+    ${relatedHtml}
   `;
 
   initProductGallery(detail.querySelector("[data-product-gallery]"));
+  initProductDetailAccordions(detail);
 }
 
 function initRevealAnimations() {
   const revealTargets = document.querySelectorAll(
-    ".page-hero, .card, .stat-item, .product-card, .product-detail, .contact-aside, .contact-form, .contact-map-section, .contact-page-intro-inner, .section-title, .section-lead, .image-text-media, .image-text-content, .featured-product-card, .tab-chip, .home-contact-cta, .home-contact-heading, .home-contact-split",
+    ".page-hero, .card, .stat-item, .product-card, .product-detail-page, .product-detail-hero, .product-detail-block, .product-detail-accordion, .product-related-card, .contact-aside, .contact-form, .contact-map-section, .contact-page-intro-inner, .section-title, .section-lead, .image-text-media, .image-text-content, .tab-chip, .home-contact-cta, .home-contact-heading, .home-contact-split",
   );
 
   if (!revealTargets.length) return;

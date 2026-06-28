@@ -2,6 +2,29 @@
   "whatsappNumber": "905555555555",
   "menu": [
     {
+      "name": "Peynirler",
+      "children": [
+        {
+          "name": "Peynirler",
+          "products": [
+            "peynir-dil",
+            "peynir-cecil",
+            "peynir-orgu",
+            "peynir-kasar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tereyağlar",
+      "children": [
+        {
+          "name": "Tereyağlar",
+          "products": ["peynir-tereyag"]
+        }
+      ]
+    },
+    {
       "name": "Kurabiyeler",
       "children": [
         {
@@ -45,20 +68,6 @@
             "tortilla-tambugday-25cm-650gr",
             "tortilla-tambugday-30cm-900gr",
             "tortilla-tambugday-30cm-1080gr"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Peynirler",
-      "children": [
-        {
-          "name": "Peynir & Tereyağ",
-          "products": [
-            "peynir-cecil",
-            "peynir-kasar",
-            "peynir-orgu",
-            "peynir-tereyag"
           ]
         }
       ]
@@ -335,24 +344,58 @@
       "gallery": ["assets/tartollia/tambugday/tambugday-230cm-1080gr.jpg"]
     },
     {
+      "id": "peynir-dil",
+      "name": "Dil Peyniri",
+      "description": "Yumuşak dokulu, kahvaltı ve sandviç uygulamalarına uygun dil peyniri.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Peynirler",
+      "subCategory": "Peynirler",
+      "weightGr": 1000,
+      "image": "assets/peynirler/dil-peyniri.png",
+      "gallery": [
+        "assets/peynirler/dil-peyniri.png",
+        "assets/peynirler/dil-peyniri-2.png",
+        "assets/peynirler/dil-peyniri-3.png"
+      ],
+      "nutritionFacts": {
+        "per": "100 g",
+        "items": [
+          { "label": "Enerji", "value": "1213 kJ / 290 kcal" },
+          { "label": "Yağ", "value": "18 g" },
+          { "label": "Doymuş Yağ", "value": "12,4 g" },
+          { "label": "Karbonhidrat", "value": "1 g" },
+          { "label": "Protein", "value": "30,5 g" },
+          { "label": "Şeker", "value": "1 g" },
+          { "label": "Tuz", "value": "1,52 g" }
+        ]
+      }
+    },
+    {
       "id": "peynir-cecil",
       "name": "Çeçil Peyniri",
       "description": "Lifli yapısı ve belirgin aromasıyla kahvaltı ve meze sunumlarına uygun çeçil peyniri.",
       "price": "Koli bazlı fiyat için iletişime geçin",
       "category": "Peynirler",
-      "subCategory": "Peynir & Tereyağ",
+      "subCategory": "Peynirler",
+      "weightGr": 1000,
       "image": "assets/peynirler/cecil-peyniri.png",
-      "gallery": ["assets/peynirler/cecil-peyniri.png"]
-    },
-    {
-      "id": "peynir-kasar",
-      "name": "Kaşar Peyniri",
-      "description": "Erime özelliği yüksek, tost ve sıcak sandviç uygulamaları için ideal kaşar peyniri.",
-      "price": "Koli bazlı fiyat için iletişime geçin",
-      "category": "Peynirler",
-      "subCategory": "Peynir & Tereyağ",
-      "image": "assets/peynirler/kasar-peyniri.png",
-      "gallery": ["assets/peynirler/kasar-peyniri.png"]
+      "gallery": [
+        "assets/peynirler/cecil-peyniri.png",
+        "assets/peynirler/cecil-peyniri-2.png",
+        "assets/peynirler/cecil-peyniri-3.png"
+      ],
+      "nutritionFacts": {
+        "per": "100 g",
+        "items": [
+          { "label": "Enerji", "value": "1213 kJ / 290 kcal" },
+          { "label": "Yağ", "value": "18 g" },
+          { "label": "Doymuş Yağ", "value": "12,4 g" },
+          { "label": "Karbonhidrat", "value": "1 g" },
+          { "label": "Protein", "value": "30,5 g" },
+          { "label": "Şeker", "value": "1 g" },
+          { "label": "Tuz", "value": "1,52 g" }
+        ]
+      }
     },
     {
       "id": "peynir-orgu",
@@ -360,19 +403,78 @@
       "description": "Örgü formunda sunulan, taze tüketime uygun yumuşak dokulu peynir.",
       "price": "Koli bazlı fiyat için iletişime geçin",
       "category": "Peynirler",
-      "subCategory": "Peynir & Tereyağ",
+      "subCategory": "Peynirler",
+      "weightGr": 1000,
       "image": "assets/peynirler/orgu-peyniri.png",
-      "gallery": ["assets/peynirler/orgu-peyniri.png"]
+      "gallery": [
+        "assets/peynirler/orgu-peyniri.png",
+        "assets/peynirler/orgu-peyniri-2.png",
+        "assets/peynirler/orgu-peyniri-3.png"
+      ],
+      "nutritionFacts": {
+        "per": "100 g",
+        "items": [
+          { "label": "Enerji", "value": "1213 kJ / 290 kcal" },
+          { "label": "Yağ", "value": "18 g" },
+          { "label": "Doymuş Yağ", "value": "12,4 g" },
+          { "label": "Karbonhidrat", "value": "1 g" },
+          { "label": "Protein", "value": "30,5 g" },
+          { "label": "Şeker", "value": "1 g" },
+          { "label": "Tuz", "value": "1,52 g" }
+        ]
+      }
+    },
+    {
+      "id": "peynir-kasar",
+      "name": "Kaşar Peyniri",
+      "description": "Erime özelliği yüksek, tost ve sıcak sandviç uygulamaları için ideal kaşar peyniri.",
+      "price": "Koli bazlı fiyat için iletişime geçin",
+      "category": "Peynirler",
+      "subCategory": "Peynirler",
+      "weightGr": 2000,
+      "image": "assets/peynirler/kasar-peyniri.png",
+      "gallery": [
+        "assets/peynirler/kasar-peyniri.png",
+        "assets/peynirler/kasar-peyniri-2.png",
+        "assets/peynirler/kasar-peyniri-3.png"
+      ],
+      "nutritionFacts": {
+        "per": "100 g",
+        "items": [
+          { "label": "Enerji", "value": "332 kcal / 1378 kJ" },
+          { "label": "Protein", "value": "24 g" },
+          { "label": "Karbonhidrat", "value": "0,47 g" },
+          { "label": "Yağ", "value": "26 g" },
+          { "label": "Kalsiyum", "value": "832 mg" },
+          { "label": "Tuz", "value": "%1,5" }
+        ]
+      }
     },
     {
       "id": "peynir-tereyag",
       "name": "Tereyağı",
       "description": "Kahvaltı, pastane ve mutfak uygulamaları için düzenli tedarik edilen tereyağı.",
       "price": "Koli bazlı fiyat için iletişime geçin",
-      "category": "Peynirler",
-      "subCategory": "Peynir & Tereyağ",
+      "category": "Tereyağlar",
+      "subCategory": "Tereyağlar",
+      "weightGr": 1000,
       "image": "assets/peynirler/tereyag.png",
-      "gallery": ["assets/peynirler/tereyag.png"]
+      "gallery": [
+        "assets/peynirler/tereyag.png",
+        "assets/peynirler/tereyag-2.png"
+      ],
+      "nutritionFacts": {
+        "per": "100 g",
+        "items": [
+          { "label": "Enerji", "value": "743 kcal / 3060 kJ" },
+          { "label": "Yağ", "value": "82 g" },
+          { "label": "Doymuş Yağ", "value": "54 g" },
+          { "label": "Karbonhidrat", "value": "0,6 g" },
+          { "label": "Şeker", "value": "0,6 g" },
+          { "label": "Protein", "value": "0,7 g" },
+          { "label": "Tuz", "value": "0,02 g" }
+        ]
+      }
     }
   ]
 }

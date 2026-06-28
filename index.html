@@ -12,7 +12,7 @@
     <link
       rel="preload"
       as="image"
-      href="https://images.unsplash.com/photo-1613514785940-daed07799d9b?auto=format&amp;fit=crop&amp;w=1800&amp;q=80"
+      href="assets/hero/peynirler.jpg"
       fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,8 +52,8 @@
       <div class="container nav-wrap">
         <a href="index.html" class="logo" aria-label="Alfa Süt anasayfa"
           ><img
-            src="assets/Savorilla.png"
-            alt="Alfa Süt logosu"
+            src="assets/alfa-sut-logo.png"
+            alt="Alfa Süt Ürünleri logosu"
             class="logo-image"
           /><span class="logo-text">Alfa Süt</span></a
         >
@@ -112,42 +112,35 @@
         <div class="hero-overlay">
           <div class="hero-slider" id="heroSlider">
             <div class="hero-track" id="heroTrack">
-              <article
-                class="hero-slide"
-                style="
-                  background-image:
-                    linear-gradient(
-                      115deg,
-                      rgba(15, 23, 42, 0.82),
-                      rgba(15, 23, 42, 0.46)
-                    ),
-                    url(&quot;assets/tartollia/soft/soft-30cm-900gr.jpg&quot;);
-                "
-              >
+              <article class="hero-slide hero-slide--peynir">
+                <img
+                  class="hero-slide-media"
+                  src="assets/hero/peynirler.jpg"
+                  alt=""
+                  decoding="async"
+                  fetchpriority="high"
+                />
+                <div class="hero-slide-shade" aria-hidden="true"></div>
                 <div class="container hero-slide-inner">
                   <div class="hero-slide-content">
-                    <h1>Soft Tortilla</h1>
+                    <h1>Peynirler</h1>
                     <p>
-                      Wrap ve dürüm sunumları için yumuşak, esnek soft tortilla.
-                      Farklı çap ve gramaj seçenekleriyle işletmenize uygun
-                      ebatlarda sürekli tedarik.
+                      Dil, çeçil, örgü, kaşar peyniri ve tereyağı. Kahvaltıdan
+                      sıcak mutfak uygulamalarına kadar geniş peynir
+                      portföyümüzle düzenli tedarik.
                     </p>
                   </div>
                 </div>
               </article>
 
-              <article
-                class="hero-slide"
-                style="
-                  background-image:
-                    linear-gradient(
-                      115deg,
-                      rgba(15, 23, 42, 0.82),
-                      rgba(15, 23, 42, 0.46)
-                    ),
-                    url(&quot;assets/kurabiyeler/klasik.jpg&quot;);
-                "
-              >
+              <article class="hero-slide hero-slide--kurabiye">
+                <img
+                  class="hero-slide-media"
+                  src="assets/hero/kurabiyeler.jpg"
+                  alt=""
+                  decoding="async"
+                />
+                <div class="hero-slide-shade" aria-hidden="true"></div>
                 <div class="container hero-slide-inner">
                   <div class="hero-slide-content">
                     <h2>Kurabiyeler</h2>
@@ -160,25 +153,21 @@
                 </div>
               </article>
 
-              <article
-                class="hero-slide"
-                style="
-                  background-image:
-                    linear-gradient(
-                      115deg,
-                      rgba(15, 23, 42, 0.82),
-                      rgba(15, 23, 42, 0.46)
-                    ),
-                    url(&quot;assets/tartollia/tambugday/tambugday-30cm-900gr.jpg&quot;);
-                "
-              >
+              <article class="hero-slide hero-slide--tortilla">
+                <img
+                  class="hero-slide-media"
+                  src="assets/hero/tortilla.jpg"
+                  alt=""
+                  decoding="async"
+                />
+                <div class="hero-slide-shade" aria-hidden="true"></div>
                 <div class="container hero-slide-inner">
                   <div class="hero-slide-content">
-                    <h2>Tam Buğday Tortilla</h2>
+                    <h2>Tortilla</h2>
                     <p>
-                      Tam buğday unu ile üretilen, sağlıklı beslenmeye uygun
-                      tortilla seçenekleri. Çap ve gramaja göre farklı
-                      paketlerle hizmetinizde.
+                      Wrap ve dürüm sunumları için yumuşak, esnek tortilla.
+                      Farklı çap ve gramaj seçenekleriyle işletmenize uygun
+                      ebatlarda sürekli tedarik.
                     </p>
                   </div>
                 </div>
@@ -559,6 +548,28 @@
                   </svg>
                 </span>
                 <a href="mailto:info@alfasut.com">info@alfasut.com</a>
+              </li>
+              <li>
+                <span class="site-footer-icon" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                    />
+                  </svg>
+                </span>
+                <a href="http://alfasut.com.tr/" rel="noopener noreferrer"
+                  >alfasut.com.tr</a
+                >
               </li>
             </ul>
           </div>
